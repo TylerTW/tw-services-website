@@ -83,3 +83,4 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - 2026-12-04: Re-matched photos to the owner's own photo names (Event Center trusses on the Liberty Hill wedding center, galvanized frame on Architectural trusses, roof joists on the home page; bank pergola not used). Added to TylerTW/tw-services-website#4.
 - 2026-12-04: Owner merged TylerTW/tw-services-website#4: photos, new headline, project names and the removal of Residential & Small Jobs are live on twfabs.com. Production deploy (15 credits).
 - 2026-12-04: Projects photos showed at different sizes for the owner (his browser kept the old stylesheet for a day). Stylesheet now versioned and no longer cached; wording questions closed (keep as is). Pull request for owner review.
+- 2026-12-04: Owner merged TylerTW/tw-services-website#5: stylesheet versioned and no longer cached (same-size project photos) is live. Production deploy (15 credits).
