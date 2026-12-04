@@ -86,3 +86,4 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - 2026-12-04: Projects photos showed at different sizes for the owner (his browser kept the old stylesheet for a day). Stylesheet now versioned and no longer cached; wording questions closed (keep as is). Pull request for owner review.
 - 2026-12-04: Owner merged TylerTW/tw-services-website#5: stylesheet versioned and no longer cached (same-size project photos) is live. Production deploy (15 credits).
 - 2026-12-04: Wider pages on computers (up to 1280 px at 1000 px and wider, like the shop app). Pull request for owner review.
+- 2026-12-04: Owner merged TylerTW/tw-services-website#6: wider pages on computers are live. Production deploy (15 credits).
