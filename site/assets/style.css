@@ -227,3 +227,14 @@ form .hint { font-size: .85rem; color: var(--muted); margin-top: 4px; }
   background-size: cover;
   background-position: center;
 }
+
+/* Wider pages on a computer (owner, 2026-12-04; same idea as the shop app):
+   only on screens 1000 px and wider, so phones and tablets are unchanged. */
+@media (min-width: 1000px) {
+  :root { --wrap: 1280px; }
+  .wrap { padding: 0 32px; }
+  .hero h1 { max-width: 20em; }
+  .hero p.lead { max-width: 46em; }
+  .page-head p, .section-intro { max-width: 56em; }
+  .gallery { gap: 24px; }
+}
