@@ -45,11 +45,11 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - Netlify: form detection is **on** (owner, 2026-11-22; new UI: Manage > Forms > Settings > "Find forms on your pages"). **Done 2026-11-22:** email notification to the owner's own address (not written here), any form, his own subject line.
 - Netlify's new dashboard has its own AI agent ("Ask for a change" box, Publish button, "Add a contact form" suggestions). Owner should not use them: changes go through GitHub pull requests only.
 - Send own photos (and which project names may be shown); answer the wording questions ("0 injuries", "century" vs "decades" of experience, press brake 3/16").
-- Make the project public when ready (Netlify connector can do it: update-visitor-access-controls, keep previews private).
+- **Public since 2026-12-04** (owner's go-ahead; set through the Netlify connector: team login now required only for previews, not production).
 
 ## Domain (owner, 2026-12-04)
 
-- Domain **twfabs.com**, registered and DNS at **DreamHost** ("Shared Unlimited" hosting plan). The owner's email is on this domain: **never touch MX/TXT records, never move nameservers to Netlify, never cancel the DreamHost plan** (DreamHost says email stays with "DNS Only" while the plan is active).
+- Domain **twfabs.com**, registered and DNS at **DreamHost** ("Shared Unlimited" hosting plan; an old WordPress site was hosted there and goes offline with DNS Only, files kept). Email is **Microsoft 365** (MX `twfabs-com.mail.protection.outlook.com`, autodiscover CNAME, MS= and SPF TXT, _dmarc) plus Resend sending records on `updates`. The owner's email is on this domain: **never touch MX/TXT records, never move nameservers to Netlify, never cancel the DreamHost plan** (DreamHost says email stays with "DNS Only" while the plan is active).
 - Netlify project `tw-services-website` (site id `fcd81775-0b61-43f6-939d-338c095d9e8c`). Primary domain planned: `www.twfabs.com` (Netlify adds `twfabs.com` and redirects it). Netlify's domain settings can't be changed through the Netlify connector; the owner does them in the UI.
 - DreamHost steps (from help.dreamhost.com): remove DreamHost's SSL certificate (Manage Websites > 3 dots > SSL Security > Security > Manage > Remove Certificate), then **Set to DNS Only** (Manage > Settings > Non-Hosting Options; removes only DreamHost's @, www, ssh, ftp A records; files kept), then add custom records: **A, host blank -> 75.2.60.5** and **CNAME, host www -> tw-services-website.netlify.app**.
 
@@ -73,3 +73,4 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - 2026-11-22: Owner turned on form detection. This notes-only pull request is merged to trigger the publish that registers the contact form.
 - 2026-11-22: Removed bids@twfabs.com from every page (owner doesn't own it and wants no email address on the site); top bar and footer link to the contact form instead. Form messages go to the owner's address, set in Netlify only.
 - 2026-11-22: Owner merged TylerTW/tw-services-website#3 (email removed; live) and set up the form's email notification in Netlify. Queued on the branch, not yet in a pull request: removed the form's built-in subject line so the owner's Netlify subject is used.
+- 2026-12-04: Made the site public (production only; previews stay private). Owner connecting twfabs.com (DreamHost DNS Only + A/CNAME to Netlify). No deploy.
