@@ -16,20 +16,23 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 
 ## Owner decisions (2026-11-22)
 
-- **Pages (7):** Home, General Contractors, Fabrication for Fabricators, Residential & Small Jobs, About, Projects (photo gallery), Contact.
+- **Pages (6):** Home, General Contractors, Fabrication for Fabricators, About, Projects (photo gallery), Contact. **Residential & Small Jobs removed** (owner, 2026-12-04: "nothing there"); its address redirects to the home page (`netlify.toml`). The home page cards for Residential, Individual & Small Jobs and Consulting went with it, as did those choices on the contact form.
 - **Wording:** from the Wix draft (tyler0069.wixsite.com/twfabs), spelling and grammar cleaned up, meaning unchanged. Company facts from it: 1701 CR 3405, Liberty Hill, TX 78642; 512-966-5999; serving Central Texas; started in a 3,000 sq ft shop with a crew of 2, now 24,000 sq ft after 20 years.
 - **No email address anywhere on the site** (owner, 2026-11-22, to keep it away from spam harvesters). The top bar and footer say "Send us a message" and link to the contact form. Messages from the form are emailed to the owner's own address, which is set **only in Netlify** (Forms > Notifications), never in the code or these notes. bids@twfabs.com is not a real mailbox; don't use it.
-- **Photos:** wait for the owner's own originals; use clearly marked placeholders until then. Don't use the Wix copies, and never use manufacturer/eBay/stock machine pictures.
+- **Photos:** only the owner's own originals. Don't use the Wix copies, and never use manufacturer/eBay/stock machine pictures.
+- **Home headline (owner, 2026-12-04):** "Turnkey Structural Steel Packages"; the line under it ends "our own crews erect it, not a subcontractor we don't control."
+- **Project names (owner, 2026-12-04):** Littlefield Building monument stair; Wedding event center in Liberty Hill; Dell Diamond; Architectural trusses; Oracle leaf section 1; Wedding event center 2.
 - Logo: the same T.W Services logo files as the shop app (owner's own artwork).
 - **First push straight to `main`** (notes file only) was approved once, to create the branch. Everything after goes through pull requests.
 
 ## How the site is laid out
 
 - `site/` is everything that gets published (`netlify.toml`: publish `site`, no build command). This notes file is outside it on purpose, so it is never public.
-- One folder per page with an `index.html` (clean addresses like `/about/`): `/`, `/general-contractors/`, `/fabricators/`, `/residential-small-jobs/`, `/projects/`, `/about/`, `/contact/`, plus `/thanks/` (after the form is sent) and `404.html`.
-- `site/assets/style.css` is the only stylesheet. **No JavaScript at all**: the phone menu is a `<details>` element; there are two menus (desktop row and phone dropdown) in each page's header. The header and footer are copied into every page, so a change to them must be made in all 9 files.
+- One folder per page with an `index.html` (clean addresses like `/about/`): `/`, `/general-contractors/`, `/fabricators/`, `/projects/`, `/about/`, `/contact/`, plus `/thanks/` (after the form is sent) and `404.html`.
+- `site/assets/style.css` is the only stylesheet. **No JavaScript at all**: the phone menu is a `<details>` element; there are two menus (desktop row and phone dropdown) in each page's header. The header and footer are copied into every page, so a change to them must be made in all 8 files.
 - Logo files in `site/assets/img/` are copies of the shop app's (`logo-mark.png` in the header, `logo-dark.png` in the footer).
-- Photo placeholders are `<div class="photo-slot">what goes here</div>` (shown as "PHOTO COMING"). Replace each with the owner's photo (`<img>` with alt text, shrunk to web size).
+- Photos are in `site/assets/photos/`: each one twice, `name.jpg` (1400 px) and `name-sm.jpg` (700 px, for phones), JPEG, location data stripped. Pages use `<img class="photo" srcset=...>` with alt text; Projects tiles link to the full size. The home hero background is `roof-joists-erection.jpg` (set in `style.css`). `galvanized-truss-frame.jpg` is on file but not used yet. The `.photo-slot` placeholder style is still in the CSS for future spots.
+- Where each photo is (my mapping, 2026-12-04; the owner's notes on which goes where didn't come through, so he checks the preview): Home = ironworker-dell-diamond; General Contractors = shop-beams, ironworker-dell-diamond, architectural-screen; About = shop-overhead-crane, crew-interior-fitout; Projects = the six project photos by name.
 - `netlify.toml` sets safety headers (a Content Security Policy that allows no scripts and only our own files). If a script, map embed or outside font is ever added, the policy must be updated or it will be blocked.
 
 ## Contact form (checked against Netlify docs 2026-11-22)
@@ -44,7 +47,7 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 
 - Netlify: form detection is **on** (owner, 2026-11-22; new UI: Manage > Forms > Settings > "Find forms on your pages"). **Done 2026-11-22:** email notification to the owner's own address (not written here), any form, his own subject line.
 - Netlify's new dashboard has its own AI agent ("Ask for a change" box, Publish button, "Add a contact form" suggestions). Owner should not use them: changes go through GitHub pull requests only.
-- Send own photos (and which project names may be shown); answer the wording questions ("0 injuries", "century" vs "decades" of experience, press brake 3/16").
+- Confirm the photo placement in the preview; answer the wording questions ("0 injuries", "century" vs "decades" of experience, press brake 3/16").
 - **Public since 2026-12-04** (owner's go-ahead; set through the Netlify connector: team login now required only for previews, not production).
 
 ## Domain (owner, 2026-12-04)
@@ -75,3 +78,4 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - 2026-11-22: Owner merged TylerTW/tw-services-website#3 (email removed; live) and set up the form's email notification in Netlify. Queued on the branch, not yet in a pull request: removed the form's built-in subject line so the owner's Netlify subject is used.
 - 2026-12-04: Made the site public (production only; previews stay private). Owner connecting twfabs.com (DreamHost DNS Only + A/CNAME to Netlify). No deploy.
 - 2026-12-04: twfabs.com connected: DreamHost set to DNS Only, A @ -> 75.2.60.5 and CNAME www -> tw-services-website.netlify.app added (MX for Microsoft 365 confirmed still present, mail tested both ways), domain added in Netlify (primary twfabs.com). No deploy.
+- 2026-12-04: Owner's 13 photos added (shrunk for the web, two sizes each); new home headline and "not a subcontractor" line; Residential & Small Jobs page removed (redirects home) along with its home cards and form choices; project names changed. Pull request for owner review.
