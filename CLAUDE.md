@@ -22,6 +22,7 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - **Photos:** only the owner's own originals. Don't use the Wix copies, and never use manufacturer/eBay/stock machine pictures.
 - **Home headline (owner, 2026-12-04):** "Turnkey Structural Steel Packages"; the line under it ends "our own crews erect it, not a subcontractor we don't control."
 - **Project names (owner, 2026-12-04):** Littlefield Building monument stair; Wedding event center in Liberty Hill; Dell Diamond; Architectural trusses; Oracle leaf section 1; Wedding event center 2.
+- **Wording questions settled (owner, 2026-12-04):** keep the site as written: "0 injuries" left out, "combined century of experience" kept, press brake 3/16" kept.
 - Logo: the same T.W Services logo files as the shop app (owner's own artwork).
 - **First push straight to `main`** (notes file only) was approved once, to create the branch. Everything after goes through pull requests.
 
@@ -32,7 +33,8 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - `site/assets/style.css` is the only stylesheet. **No JavaScript at all**: the phone menu is a `<details>` element; there are two menus (desktop row and phone dropdown) in each page's header. The header and footer are copied into every page, so a change to them must be made in all 8 files.
 - Logo files in `site/assets/img/` are copies of the shop app's (`logo-mark.png` in the header, `logo-dark.png` in the footer).
 - Photos are in `site/assets/photos/`: each one twice, `name.jpg` (1400 px) and `name-sm.jpg` (700 px, for phones), JPEG, location data stripped. Pages use `<img class="photo" srcset=...>` with alt text; Projects tiles link to the full size. The home hero background is `dell-diamond-frame.jpg` (set in `style.css`). The `.photo-slot` placeholder style is still in the CSS for future spots.
-- Where each photo is (matched to the owner's own photo names, 2026-12-04): Home = roof-joists-erection ("Steel erection on a commercial job"); General Contractors = shop-beams ("Fabricated steel in the shop"), ironworker-dell-diamond ("Ironworker on top of a steel frame"), architectural-screen ("Custom steel designs"); About = shop-overhead-crane ("The shop, inside or out"), crew-interior-fitout ("Hanging yoga studio"; no crew photo yet); Projects = littlefield-monument-stair, wedding-center-trusses ("Event Center"), dell-diamond-frame, architectural-trusses (galvanized frame, "Steel erection"), oracle-leaf-section-1, wedding-center-arch. **Not used yet:** bank-pergola ("bank pergola 2").
+- Where each photo is (matched to the owner's own photo names, 2026-12-04): Home = roof-joists-erection ("Steel erection on a commercial job"); General Contractors = shop-beams ("Fabricated steel in the shop"), ironworker-dell-diamond ("Ironworker on top of a steel frame"), architectural-screen ("Custom steel designs"); About = shop-overhead-crane ("The shop, inside or out"), crew-interior-fitout ("Hanging yoga studio"; owner OK with it there); Projects = littlefield-monument-stair, wedding-center-trusses ("Event Center"), dell-diamond-frame, architectural-trusses (galvanized frame, "Steel erection"), oracle-leaf-section-1, wedding-center-arch. bank-pergola ("bank pergola 2") is on file but not used (owner doesn't want it added).
+- The stylesheet link carries a version (`style.css?v=DATE`). **Change the date in all 8 pages whenever `style.css` changes**, so browsers fetch the new one. Only photos and logo files are cached for a day.
 - `netlify.toml` sets safety headers (a Content Security Policy that allows no scripts and only our own files). If a script, map embed or outside font is ever added, the policy must be updated or it will be blocked.
 
 ## Contact form (checked against Netlify docs 2026-11-22)
@@ -47,7 +49,6 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 
 - Netlify: form detection is **on** (owner, 2026-11-22; new UI: Manage > Forms > Settings > "Find forms on your pages"). **Done 2026-11-22:** email notification to the owner's own address (not written here), any form, his own subject line.
 - Netlify's new dashboard has its own AI agent ("Ask for a change" box, Publish button, "Add a contact form" suggestions). Owner should not use them: changes go through GitHub pull requests only.
-- Confirm the photo placement in the preview; answer the wording questions ("0 injuries", "century" vs "decades" of experience, press brake 3/16").
 - **Public since 2026-12-04** (owner's go-ahead; set through the Netlify connector: team login now required only for previews, not production).
 
 ## Domain (owner, 2026-12-04)
@@ -81,3 +82,4 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - 2026-12-04: Owner's 13 photos added (shrunk for the web, two sizes each); new home headline and "not a subcontractor" line; Residential & Small Jobs page removed (redirects home) along with its home cards and form choices; project names changed. Pull request for owner review.
 - 2026-12-04: Re-matched photos to the owner's own photo names (Event Center trusses on the Liberty Hill wedding center, galvanized frame on Architectural trusses, roof joists on the home page; bank pergola not used). Added to TylerTW/tw-services-website#4.
 - 2026-12-04: Owner merged TylerTW/tw-services-website#4: photos, new headline, project names and the removal of Residential & Small Jobs are live on twfabs.com. Production deploy (15 credits).
+- 2026-12-04: Projects photos showed at different sizes for the owner (his browser kept the old stylesheet for a day). Stylesheet now versioned and no longer cached; wording questions closed (keep as is). Pull request for owner review.
