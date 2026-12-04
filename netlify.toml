@@ -11,8 +11,15 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# Pictures rarely change, so browsers may keep them for a day.
+# The stylesheet is left to Netlify's default (browsers check for a newer copy every visit),
+# so a layout change shows up right away. (Owner saw old photo sizes on 2026-12-04 because of a 1-day cache.)
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/assets/img/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
