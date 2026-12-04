@@ -223,7 +223,7 @@ form .hint { font-size: .85rem; color: var(--muted); margin-top: 4px; }
 .hero {
   background-image:
     linear-gradient(115deg, rgba(11,67,188,.72), rgba(22,26,32,.78) 60%),
-    url("/assets/photos/roof-joists-erection.jpg");
+    url("/assets/photos/dell-diamond-frame.jpg");
   background-size: cover;
   background-position: center;
 }
