@@ -214,3 +214,16 @@ form .hint { font-size: .85rem; color: var(--muted); margin-top: 4px; }
 
 .center { text-align: center; }
 .narrow { max-width: 720px; }
+
+/* Owner's photos */
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--paper-2); }
+.split .photo { aspect-ratio: 4 / 3; }
+.gallery a { display: block; }
+.gallery a:hover .photo { opacity: .92; }
+.hero {
+  background-image:
+    linear-gradient(115deg, rgba(11,67,188,.72), rgba(22,26,32,.78) 60%),
+    url("/assets/photos/dell-diamond-frame.jpg");
+  background-size: cover;
+  background-position: center;
+}
