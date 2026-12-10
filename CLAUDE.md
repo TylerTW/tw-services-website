@@ -53,6 +53,8 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - Netlify's new dashboard has its own AI agent ("Ask for a change" box, Publish button, "Add a contact form" suggestions). Owner should not use them: changes go through GitHub pull requests only.
 - **Public since 2026-12-04** (owner's go-ahead; set through the Netlify connector: team login now required only for previews, not production).
 
+- **Email signatures (owner, 2026-12-10):** owner will send screenshots of all the company's signatures; rebuild them all in one batch (same simple layout as Tyler's, logo from `/assets/email/`). Open questions: street address (signatures say 7101 FM 3405, website says 1701 CR 3405) and the Accounting signature's phone (512-966-4065 vs the website's 512-966-5999).
+
 ## Domain (owner, 2026-12-04)
 
 - Domain **twfabs.com**, registered and DNS at **DreamHost** ("Shared Unlimited" hosting plan; an old WordPress site was hosted there and goes offline with DNS Only, files kept). Email is **Microsoft 365** (MX `twfabs-com.mail.protection.outlook.com`, autodiscover CNAME, MS= and SPF TXT, _dmarc) plus Resend sending records on `updates`. The owner's email is on this domain: **never touch MX/TXT records, never move nameservers to Netlify, never cancel the DreamHost plan** (DreamHost says email stays with "DNS Only" while the plan is active).
@@ -89,3 +91,4 @@ The owner of T.W Services, a small structural steel fabrication and erection com
 - 2026-12-04: Wider pages on computers (up to 1280 px at 1000 px and wider, like the shop app). Pull request for owner review.
 - 2026-12-04: Owner merged TylerTW/tw-services-website#6: wider pages on computers are live. Production deploy (15 credits).
 - 2026-12-10: Email signature logo hosted on the site (`/assets/email/`) for the rebuilt Outlook signature. Pull request for owner review.
+- 2026-12-10: Owner merged TylerTW/tw-services-website#7: email signature logo is live at /assets/email/tw-signature-logo.png. Production deploy (15 credits).
